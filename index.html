@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taman Maaf 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#ff8fb8;--deep:#5b2a58;--cream:#fff3f8;--leaf:#4aa564;--sun:#ffc93c;--rose:#ff5d8f;--ink:#4a2545;
+        --px:'Press Start 2P',ui-monospace,monospace;--vt:'VT323','Courier New',monospace}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;background:linear-gradient(#ffe3ee,#d8f3dc);color:var(--ink);font-family:var(--vt);padding:12px 12px 30px;overflow-x:hidden}
+  .row{text-align:center;font-size:28px;letter-spacing:6px;margin:4px 0}
+  .shell{max-width:440px;margin:6px auto;background:var(--pink);border-radius:26px 26px 64px 26px;padding:16px 16px 22px;box-shadow:0 10px 0 #d9608f,0 18px 30px rgba(91,42,88,.3)}
+  .top{display:flex;justify-content:space-between;align-items:center;font:10px var(--px);color:var(--deep);margin:0 4px 10px}
+  .bezel{background:var(--deep);border-radius:16px;padding:12px}
+  .screen{position:relative;background:var(--cream);border-radius:6px;height:380px;overflow:hidden;display:flex;flex-direction:column;font-size:24px;line-height:1.15}
+  .bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .bg span{position:absolute;bottom:-40px;opacity:.5;animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-440px) rotate(30deg)}}
+  #view{position:relative;flex:1;display:flex;flex-direction:column;padding:12px;min-height:0}
+  .logo{font:16px/1.6 var(--px);color:var(--rose);text-align:center;margin-top:46px;text-shadow:2px 2px 0 #ffd0e1}
+  .big{font-size:64px;text-align:center;margin:8px 0;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  .blink{text-align:center;font:10px var(--px);color:var(--deep);animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .it{display:block;width:100%;text-align:left;font:inherit;font-size:26px;background:transparent;border:0;color:var(--ink);padding:8px 10px;cursor:pointer;border-radius:6px}
+  .it.sel{background:#ffd0e1}
+  .it.sel::before{content:"▶ ";color:var(--rose)}
+  h2{font:12px/1.5 var(--px);color:var(--rose);margin:4px 0 10px;text-align:center}
+  .scene{font-size:40px;text-align:center;min-height:90px;display:flex;align-items:center;justify-content:center;letter-spacing:4px}
+  .dlg{margin-top:auto;border:4px solid var(--deep);border-radius:8px;background:#fff;padding:8px 12px 10px;position:relative;min-height:128px;cursor:pointer}
+  .who{font:9px var(--px);color:var(--rose);display:block;margin-bottom:6px}
+  #txt{margin:0}
+  #more{position:absolute;right:10px;bottom:4px;color:var(--rose);animation:bl .8s steps(1) infinite}
+  .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+  .fl{font-size:40px;line-height:1;border:3px solid var(--deep);background:#fff;border-radius:8px;padding:8px 0;cursor:pointer;font-family:inherit;position:relative}
+  .fl.sel{background:#ffd0e1;border-color:var(--rose)}
+  .fl.got{opacity:.45}
+  .fl.got::after{content:"✓";position:absolute;right:6px;top:2px;font-size:20px;color:var(--leaf)}
+  .msg{border:3px dashed var(--leaf);border-radius:8px;padding:6px 10px;min-height:76px;background:#f3fff5}
+  .letter{flex:1;overflow:auto;padding:4px 6px;border:3px solid var(--deep);border-radius:8px;background:#fff}
+  .letter p{margin:0 0 10px}
+  .ctl{display:flex;justify-content:space-between;align-items:center;margin:20px 6px 0}
+  .dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px)}
+  .dpad button{background:var(--deep);color:#fff;border:0;font-size:18px;cursor:pointer}
+  .dpad .u{grid-area:1/2;border-radius:8px 8px 0 0}.dpad .l{grid-area:2/1;border-radius:8px 0 0 8px}
+  .dpad .r{grid-area:2/3;border-radius:0 8px 8px 0}.dpad .d{grid-area:3/2;border-radius:0 0 8px 8px}
+  .dpad i{grid-area:2/2;background:var(--deep)}
+  .mid{display:flex;flex-direction:column;gap:12px;align-items:center}
+  .pill{font:8px var(--px);background:#d9608f;color:#fff;border:0;border-radius:999px;padding:9px 12px;cursor:pointer;transform:rotate(-20deg)}
+  .ab{display:flex;gap:12px;transform:rotate(-18deg)}
+  .ab button{width:56px;height:56px;border-radius:50%;border:0;font:14px var(--px);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+  .ab .a{background:var(--rose)} .ab .b{background:var(--sun);color:var(--deep);margin-top:22px}
+  button:active{transform:translateY(2px)}
+  button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .petal{position:fixed;top:-30px;z-index:30;font-size:26px;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="row" aria-hidden="true">🌸🌷🌹🌻🌼🌸🌷</div>
+<div class="shell">
+  <div class="top"><span>TAMAN MAAF</span><span id="sl">SUARA: ON</span></div>
+  <div class="bezel"><div class="screen"><div class="bg" id="bg" aria-hidden="true"></div><div id="view" aria-live="polite"></div></div></div>
+  <div class="ctl">
+    <div class="dpad"><button class="u" data-k="up" aria-label="Atas">▲</button><button class="l" data-k="left" aria-label="Kiri">◀</button><i></i><button class="r" data-k="right" aria-label="Kanan">▶</button><button class="d" data-k="down" aria-label="Bawah">▼</button></div>
+    <div class="mid"><button class="pill" data-k="start">START</button><button class="pill" id="snd" type="button" aria-pressed="true">SUARA</button></div>
+    <div class="ab"><button class="b" data-k="b" aria-label="Tombol B, kembali">B</button><button class="a" data-k="a" aria-label="Tombol A, pilih">A</button></div>
+  </div>
+</div>
+<div class="row" aria-hidden="true">🌼🌻🌹🌷🌸🌼🌻</div>
+
+<script>
+// ===== EDIT DI SINI =====
+var NAMA = "Yayas", PENGIRIM = "Maman";
+var CERITA = [
+  "Halo, " + NAMA + ". Ini " + PENGIRIM + ". Aku bikin taman kecil ini khusus buat kamu.",
+  "Aku tahu aku sudah bikin kamu kecewa. Aku nggak mau cari-cari alasan.",
+  "Kamu yang selalu menegur dan memperbaiki aku, dan kamu selalu sabar sama aku.",
+  "Aku mau minta maaf dengan sungguh-sungguh, dan menerima semua konsekuensinya.",
+  "Aku lagi berjuang berubah. Pelan-pelan, tapi serius.",
+  "Sekarang pilihan ada di kamu. Apa pun jawabannya, aku hargai."
+];
+var JANJI = [   // 6 bunga = 6 janji
+  "Aku janji dengerin dulu sebelum membela diri.",
+  "Aku janji jujur, walau itu nggak enak.",
+  "Aku janji menepati ucapan, bukan cuma minta maaf.",
+  "Aku janji belajar dari kesalahan yang sama.",
+  "Aku janji menghargai perasaan dan waktumu.",
+  "Aku janji berjuang berubah, setiap hari."
+];
+var SURAT = [
+  "Untuk " + NAMA + ",",
+  "Dari semua kesalahanku yang sudah berlalu, " + PENGIRIM + " selalu meminta maaf dan akan menerima semua konsekuensinya.",
+  "Terima kasih sudah jadi segalanya untuk " + PENGIRIM + ". Aku sayang kamu, hari ini dan seterusnya.",
+  "Dari " + PENGIRIM + " yang berjuang berubah 🌸"
+];
+var HASIL_MAAF = [
+  "Terima kasih, " + NAMA + ". Aku bahagia banget.",
+  "Aku nggak akan menyia-nyiakan kesempatan ini.",
+  "LEVEL CLEAR! Kita mulai lagi, pelan-pelan, berdua. 🌸"
+];
+var HASIL_WAKTU = [
+  "Terima kasih sudah jujur, " + NAMA + ".",
+  "Ambil waktu sebanyak yang kamu perlu. Aku nggak akan memaksa.",
+  "Aku tetap di sini, dan terus berusaha jadi lebih baik. 🌿"
+];
+// ========================
+var FL = ["🌸","🌷","🌹","🌻","🌼","💐"];
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- suara ---- */
+var sound = true, ac = null, mt = null, ms = 0, typer = null;
+function ctx(){ if(!ac){ var C = window.AudioContext||window.webkitAudioContext; if(!C) return null; ac = new C(); } if(ac.state==="suspended") ac.resume(); return ac; }
+function tone(f,d,v,delay){ var a = ctx(); if(!a||!sound) return; var o=a.createOscillator(), g=a.createGain(), t=a.currentTime+(delay||0);
+  o.type="square"; o.frequency.value=f; o.connect(g); g.connect(a.destination);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.start(t); o.stop(t+d+.05); }
+function sfx(k){ if(!sound) return;
+  if(k==="move") tone(660,.05,.05); if(k==="type") tone(1200,.02,.012); if(k==="back") tone(330,.08,.05);
+  if(k==="ok"){ tone(880,.07,.06); tone(1175,.1,.06,.07); }
+  if(k==="pick") [784,988,1175,1568].forEach(function(f,i){ tone(f,.1,.06,i*.07); });
+  if(k==="win") [523,659,784,1047,784,1047,1319].forEach(function(f,i){ tone(f,.18,.06,i*.12); }); }
+var mel = [523,659,784,659,587,698,880,698];
+function musicStart(){ if(mt||!sound) return; ctx(); mt = setInterval(function(){ tone(mel[ms++%mel.length],.28,.018); },380); }
+function setSound(on){ sound = on; $("sl").textContent = "SUARA: " + (on?"ON":"OFF"); $("snd").setAttribute("aria-pressed", on);
+  if(on){ ctx(); musicStart(); } else { clearInterval(mt); mt = null; } }
+$("snd").onclick = function(){ setSound(!sound); sfx("ok"); if(S.t==="menu") render(); };
+addEventListener("pointerdown", function once(){ removeEventListener("pointerdown", once); if(sound) musicStart(); });
+
+/* ---- efek ---- */
+for (var n=0;n<9;n++){ var sp = document.createElement("span"); sp.textContent = pick(FL); sp.style.left = (Math.random()*92)+"%"; sp.style.fontSize = (16+Math.random()*18)+"px";
+  sp.style.animationDuration = (9+Math.random()*9)+"s"; sp.style.animationDelay = (-Math.random()*12)+"s"; $("bg").appendChild(sp); }
+function petals(){ if(calm) return; for(var i=0;i<32;i++){ var s = document.createElement("span"); s.className="petal"; s.textContent = pick(FL);
+  s.style.left = Math.random()*100+"vw"; s.style.animationDuration = (2+Math.random()*2.5)+"s"; s.style.animationDelay = Math.random()*.6+"s"; document.body.appendChild(s);
+  setTimeout((function(x){ return function(){ x.remove(); }; })(s), 5500); } }
+
+/* ---- mesin layar ---- */
+var S = {t:"title"};
+function go(s){ S = s; render(); }
+function toMenu(){ go({t:"menu", idx:0}); }
+function typeText(text){ clearInterval(typer); S.full = text; var el = $("txt"), i = 0; S.typing = true; $("more").style.visibility = "hidden";
+  typer = setInterval(function(){ el.textContent = text.slice(0,++i); if(i%3===0) sfx("type");
+    if(i>=text.length){ clearInterval(typer); S.typing = false; $("more").style.visibility = "visible"; } }, 28); }
+function finishType(){ clearInterval(typer); $("txt").textContent = S.full; S.typing = false; $("more").style.visibility = "visible"; }
+function dlg(who, lines, scene, then){ go({t:"dlg", who:who, lines:lines, i:0, scene:scene, then:then}); }
+
+function render(){
+  var h = "";
+  if (S.t==="title"){
+    h = '<div class="logo">TAMAN<br>MAAF</div><div class="big">🌸</div><button class="it" data-i="0" style="text-align:center"><span class="blink">TEKAN START</span></button>';
+  } else if (S.t==="menu"){
+    var items = ["🌸 Mulai Cerita","🌼 Petik Bunga","💌 Surat Maaf","🔊 Suara: " + (sound?"on":"off")];
+    h = '<h2>MENU</h2>' + items.map(function(t,i){ return '<button class="it'+(i===S.idx?' sel':'')+'" data-i="'+i+'">'+t+'</button>'; }).join("")
+      + '<p style="text-align:center;margin-top:auto;font-size:20px;opacity:.7">▲▼ pilih · A oke · B kembali</p>';
+  } else if (S.t==="dlg"){
+    h = '<div class="scene">'+S.scene+'</div><div class="dlg" data-adv="1"><b class="who">'+esc(S.who)+'</b><p id="txt"></p><span id="more">▼</span></div>';
+  } else if (S.t==="choice"){
+    h = '<div class="scene">🌸 🌿</div><h2>PILIHANMU</h2>'
+      + ['🌸 Aku maafkan','🌿 Aku butuh waktu'].map(function(t,i){ return '<button class="it'+(i===S.idx?' sel':'')+'" data-i="'+i+'">'+t+'</button>'; }).join("");
+  } else if (S.t==="garden"){
+    h = '<h2>PETIK BUNGA '+S.got.length+'/6</h2><div class="gr">'
+      + FL.map(function(f,i){ return '<button class="fl'+(i===S.idx?' sel':'')+(S.got.indexOf(i)>-1?' got':'')+'" data-g="'+i+'" aria-label="Bunga '+(i+1)+'">'+f+'</button>'; }).join("")
+      + '</div><div class="msg">'+(S.msg?esc(S.msg):"Petik semua bunga untuk membuka janji.")+(S.done?'<br><b style="color:#d9608f">Tekan A untuk lanjut ▶</b>':"")+'</div>';
+  } else if (S.t==="bouquet"){
+    h = '<div class="big" style="font-size:90px;margin-top:30px">💐</div><h2>BUKET LENGKAP</h2><p style="text-align:center">Semua janji sudah terkumpul untuk ' + esc(NAMA) + '.<br>Dari ' + esc(PENGIRIM) + ' 🌸</p><p class="blink" style="margin-top:auto">TEKAN A</p>';
+  } else if (S.t==="letter"){
+    h = '<h2>SURAT MAAF</h2><div class="letter" id="lt" tabindex="0">' + SURAT.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join("") + '</div>';
+  }
+  $("view").innerHTML = h;
+  if (S.t==="dlg") typeText(S.lines[S.i]);
+}
+
+function menuPick(){
+  if (S.idx===0) dlg(PENGIRIM.toUpperCase(), CERITA, "🌷 🌸 🌼 🌻 🌹", function(){ go({t:"choice", idx:0}); });
+  if (S.idx===1) go({t:"garden", idx:0, got:[], msg:"", done:false});
+  if (S.idx===2) go({t:"letter"});
+  if (S.idx===3){ setSound(!sound); sfx("ok"); render(); }
+}
+function decide(i){
+  if (i===0){ petals(); sfx("win"); dlg(PENGIRIM.toUpperCase(), HASIL_MAAF, "💐", toMenu); }
+  else dlg(PENGIRIM.toUpperCase(), HASIL_WAKTU, "🌿 🌱 🌿", toMenu);
+}
+
+function press(k){
+  var t = S.t;
+  if (t==="title"){ if(k==="a"||k==="start"){ sfx("ok"); toMenu(); } return; }
+  if (t==="menu"){
+    if (k==="up"||k==="down"){ S.idx = (S.idx + (k==="up"?3:1)) % 4; sfx("move"); render(); }
+    else if (k==="a"||k==="start"){ sfx("ok"); menuPick(); }
+    return; }
+  if (t==="dlg"){
+    if (k==="a"||k==="start"){
+      if (S.typing){ finishType(); return; }
+      sfx("ok");
+      if (S.i < S.lines.length-1){ S.i++; render(); } else S.then();
+    } else if (k==="b"){ sfx("back"); clearInterval(typer); toMenu(); }
+    return; }
+  if (t==="choice"){
+    if (k==="up"||k==="down"||k==="left"||k==="right"){ S.idx = 1 - S.idx; sfx("move"); render(); }
+    else if (k==="a"||k==="start"){ sfx("ok"); decide(S.idx); }
+    return; }
+  if (t==="garden"){
+    if (k==="b"){ sfx("back"); toMenu(); return; }
+    if (k==="left"&&S.idx>0) S.idx--; else if (k==="right"&&S.idx<5) S.idx++;
+    else if (k==="up"&&S.idx>2) S.idx -= 3; else if (k==="down"&&S.idx<3) S.idx += 3;
+    else if (k==="a"||k==="start"){
+      if (S.done){ petals(); sfx("win"); go({t:"bouquet"}); return; }
+      if (S.got.indexOf(S.idx)===-1){ S.got.push(S.idx); S.msg = FL[S.idx] + " " + JANJI[S.idx]; sfx("pick"); if (S.got.length===6) S.done = true; }
+    } else return;
+    if (k!=="a"&&k!=="start") sfx("move");
+    render(); return; }
+  if (t==="bouquet"){ if(k==="a"||k==="b"||k==="start"){ sfx("back"); toMenu(); } return; }
+  if (t==="letter"){
+    if (k==="a"||k==="b"||k==="start"){ sfx("back"); toMenu(); }
+    else if (k==="up"||k==="down") $("lt").scrollTop += (k==="up"?-50:50);
+    return; }
+}
+
+/* ---- input ---- */
+document.querySelectorAll("[data-k]").forEach(function(b){ b.onclick = function(){ press(b.dataset.k); }; });
+$("view").addEventListener("click", function(e){
+  var t;
+  if ((t = e.target.closest("[data-g]"))){ S.idx = +t.dataset.g; press("a"); }
+  else if ((t = e.target.closest("[data-i]"))){ if (S.t==="title") press("start"); else { S.idx = +t.dataset.i; press("a"); } }
+  else if (e.target.closest("[data-adv]")) press("a");
+});
+var KEYS = {ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",Enter:"a",z:"a",Z:"a"," ":"a",x:"b",X:"b",Backspace:"b",Escape:"b",p:"start",P:"start"};
+addEventListener("keydown", function(e){
+  var k = KEYS[e.key]; if (!k) return;
+  if (e.target.tagName==="BUTTON" && (e.key==="Enter"||e.key===" ")) return;
+  e.preventDefault(); press(k); });
+render();
+</script>
+</body>
+</html>
